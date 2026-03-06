@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta property="og:title" content="Base Tip Jar" />
+  <meta property="og:image" content="https://i.imgur.com/tipjar.png" />
+  <title>Base Tip Jar</title>
+  <style>
+    body { font-family: system-ui; max-width: 400px; margin: 0 auto; padding: 20px; text-align: center; background: #000; color: #fff; }
+    .btn { background: #0055ff; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; }
+    .input { padding: 10px; border-radius: 8px; border: 1px solid #333; width: 80%; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>☕ Base Tip Jar</h1>
+  <p>Support Roger builds on Base</p>
+  <input type="text" class="input" placeholder="Your message (optional)" id="msg">
+  <br>
+  <button class="btn" onclick="tip()">Send 0.01 ETH</button>
+  <p id="status"></p>
+  <script>
+    async function tip() {
+      if (typeof ethereum !== 'undefined') {
+        try {
+          await ethereum.request({ method: 'eth_requestAccounts' });
+          const tx = await ethereum.request({
+            method: 'eth_sendTransaction',
+            params: [{ to: '0x42266e6012020f1dA7e87C047e12f0474B35B1F6', value: '0x3b9aca00' }]
+          });
+          document.getElementById('status').innerText = 'Thanks! Tx: ' + tx.slice(0,10) + '...';
+        } catch(e) {
+          document.getElementById('status').innerText = 'Error: ' + e.message;
+        }
+      } else {
+        document.getElementById('status').innerText = 'Connect wallet first';
+      }
+    }
+  </script>
+</body>
+</html>
